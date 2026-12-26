@@ -6,13 +6,15 @@ import { EcosystemSection } from "@/components/sections/EcosystemSection";
 import { UseCasesSection } from "@/components/sections/UseCasesSection";
 import { StockControlSection } from "@/components/sections/StockControlSection";
 import { ResourcesSection } from "@/components/sections/ResourcesSection";
+import { BrandingSection } from "@/components/sections/BrandingSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { BuyerGuideSection } from "@/components/sections/BuyerGuideSection";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { ScreenshotViewer } from "@/components/ui/ScreenshotViewer";
 
 export default function Home() {
   return (
-    <>
+    <ScreenshotViewer>
       <a className="skip" href="#main">Skip to content</a>
       <Navbar />
       <main id="main">
@@ -22,11 +24,12 @@ export default function Home() {
         <UseCasesSection />
         <StockControlSection />
         <ResourcesSection />
+        <BrandingSection />
         <PricingSection />
         <BuyerGuideSection />
         <FAQSection />
       </main>
       <Footer />
-    </>
+    </ScreenshotViewer>
   );
 }

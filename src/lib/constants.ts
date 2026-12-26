@@ -3,6 +3,7 @@ import type { NavLink, PricingTier, FAQ, FooterColumn } from "@/types";
 export const NAV_LINKS: NavLink[] = [
   { label: "Product tour", href: "#product-tour" },
   { label: "Workflows", href: "#workflows" },
+  { label: "Branding", href: "#custom-branding" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -69,5 +70,5 @@ export const FAQS: FAQ[] = [
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   { heading: "Software", links: [{ label: "Product tour", href: "#product-tour" }, { label: "Receiving & checkout", href: "#workflows" }, { label: "Stock control", href: "#stock-control" }] },
-  { heading: "Plan your rollout", links: [{ label: "Workstations & mobile", href: "#setup" }, { label: "Compare plans", href: "#pricing" }, { label: "Buyer’s checklist", href: "#evaluation" }, { label: "Common questions", href: "#faq" }] },
+  { heading: "Plan your rollout", links: [{ label: "Workstations & mobile", href: "#setup" }, { label: "Custom branding", href: "#custom-branding" }, { label: "Compare plans", href: "#pricing" }, { label: "Buyer’s checklist", href: "#evaluation" }, { label: "Common questions", href: "#faq" }] },
 ];

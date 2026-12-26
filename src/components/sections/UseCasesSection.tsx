@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import receiving from "@/assets/screens/receiving.webp";
 
 const stages = [
@@ -21,9 +22,9 @@ export function UseCasesSection() {
           ))}</ol>
         </div>
         <figure className="workflow-figure">
-          <a href={receiving.src} target="_blank" rel="noopener noreferrer" aria-label="Open the full check-in screen">
+          <ScreenshotButton screen="receiving" aria-label="Open the full check-in screen">
             <Image src={receiving} alt="A sample delivery in Check-in with a selected product, recorded lot, incoming quantity and stock movement history." sizes="(max-width: 820px) 92vw, 52vw" />
-          </a>
+          </ScreenshotButton>
           <figcaption><strong>Check-in</strong> · Scanned product, lot assignment and movement history</figcaption>
         </figure>
       </div>

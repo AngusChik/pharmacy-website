@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import { productScreens } from "@/lib/product-screens";
+import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 
 export function EcosystemSection() {
   const [active, setActive] = useState(0);
@@ -54,13 +55,15 @@ export function EcosystemSection() {
           <div className="tour-explanation">
             <h3>{screen.heading}</h3>
             <p>{screen.detail}</p>
-            <a className="inline-action" href={screen.image.src} target="_blank" rel="noopener noreferrer"><Maximize2 size={16} /> Open full screenshot</a>
+            <ScreenshotButton className="inline-action" screen={screen.id}><Maximize2 size={16} /> Open full screenshot</ScreenshotButton>
           </div>
-          <a className="tour-capture" href={screen.image.src} target="_blank" rel="noopener noreferrer" aria-label={"Enlarge " + screen.label + " screenshot"}>
+          <ScreenshotButton className="tour-capture" screen={screen.id} aria-label={"Enlarge " + screen.label + " screenshot"}>
             <Image src={screen.image} alt={screen.alt} sizes="(max-width: 820px) 92vw, 60vw" />
-          </a>
+          </ScreenshotButton>
         </div>
-        <noscript><p className="no-script-screens">Open a full-size screen: {productScreens.map(item => <a key={item.id} href={item.image.src}>{item.label} </a>)}</p></noscript>
+        <noscript><div className="no-script-screens">{productScreens.map(item => (
+          <details key={item.id}><summary>{item.label} screenshot</summary><Image src={item.image} alt={item.alt} /></details>
+        ))}</div></noscript>
       </div>
     </section>
   );

@@ -5,6 +5,8 @@ import transactions from "@/assets/screens/transactions.webp";
 import reordering from "@/assets/screens/reordering.webp";
 import reports from "@/assets/screens/reports.webp";
 import labels from "@/assets/screens/labels.webp";
+import mobileInventory from "@/assets/screens/mobile-inventory.webp";
+import brandedHeader from "@/assets/screens/branding-header.webp";
 
 export const productScreens = [
   {
@@ -50,3 +52,17 @@ export const productScreens = [
     alt: "Shared label queue next to a print sheet preview containing three example product labels.",
   },
 ] as const;
+
+export const screenshots = [
+  ...productScreens,
+  {
+    id: "mobile-inventory", label: "Mobile inventory", image: mobileInventory,
+    alt: "Mobile inventory with product search, stock totals, a product list and bottom navigation.",
+  },
+  {
+    id: "branding", label: "Custom branding", image: brandedHeader,
+    alt: "Sample Pharmacy’s teal logo, name and contact details above its inventory totals.",
+  },
+] as const;
+
+export type ScreenshotId = (typeof screenshots)[number]["id"];

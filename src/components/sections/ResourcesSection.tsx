@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight, Monitor, ScanBarcode, Smartphone } from "lucide-react";
+import { Maximize2, Monitor, ScanBarcode, Smartphone } from "lucide-react";
+import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import phoneInventory from "@/assets/screens/mobile-inventory.webp";
 
 export function ResourcesSection() {
@@ -17,8 +18,8 @@ export function ResourcesSection() {
           </dl>
         </div>
         <figure className="phone-figure">
-          <a href={phoneInventory.src} target="_blank" rel="noopener noreferrer" aria-label="Open the full mobile inventory screenshot"><Image src={phoneInventory} sizes="235px" alt="Actual mobile inventory screen with product search, stock totals, a product list and bottom navigation." /></a>
-          <figcaption><a href={phoneInventory.src} target="_blank" rel="noopener noreferrer">Mobile inventory <ArrowUpRight size={14} /></a></figcaption>
+          <ScreenshotButton screen="mobile-inventory" aria-label="Open the full mobile inventory screenshot"><Image src={phoneInventory} sizes="235px" alt="Actual mobile inventory screen with product search, stock totals, a product list and bottom navigation." /></ScreenshotButton>
+          <figcaption><ScreenshotButton screen="mobile-inventory">Mobile inventory <Maximize2 size={14} /></ScreenshotButton></figcaption>
         </figure>
       </div>
     </section>
