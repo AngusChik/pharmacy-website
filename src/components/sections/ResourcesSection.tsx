@@ -1,56 +1,26 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { RESOURCES } from "@/lib/constants";
+import Image from "next/image";
+import { ArrowUpRight, Monitor, ScanBarcode, Smartphone } from "lucide-react";
+import phoneInventory from "@/assets/screens/mobile-inventory.webp";
 
 export function ResourcesSection() {
   return (
-    <SectionWrapper>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-          Resources to help you get started
-        </h2>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {RESOURCES.map((resource, index) => (
-          <motion.a
-            key={resource.title}
-            href={resource.href}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            whileHover={{ y: -4 }}
-            className="group block bg-white rounded-2xl p-6 border border-gray-200
-                       hover:border-brand-500/40 hover:shadow-lg transition-all duration-300"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs font-semibold text-brand-500 bg-brand-50 px-2.5 py-1 rounded-full">
-                {resource.type}
-              </span>
-              <span className="text-xs text-gray-400">{resource.readTime}</span>
-            </div>
-            <h3 className="font-semibold text-gray-900 group-hover:text-brand-500 transition-colors leading-snug">
-              {resource.title}
-            </h3>
-            <div className="mt-4 flex items-center text-sm font-medium text-brand-500 gap-1">
-              Read more
-              <ArrowRight
-                size={14}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </div>
-          </motion.a>
-        ))}
+    <section className="setup-section" id="setup">
+      <div className="site-wrap setup-grid">
+        <div>
+          <p className="kicker">Workstations &amp; mobile</p>
+          <h2>Take inventory to the shelf.</h2>
+          <p className="section-lead">Run the pharmacy workspace on the main Windows computer. Counter staff use browsers on the shop network, and a phone can join over pharmacy Wi-Fi for a shelf check.</p>
+          <dl className="setup-list">
+            <div><dt><Monitor size={20} /> At the counter</dt><dd>Look up stock, record a sale and open its transaction details from a staff workstation.</dd></div>
+            <div><dt><Smartphone size={20} /> On the floor</dt><dd>Use Connect Phone on the dashboard, sign in, then check quantities and expiry dates beside the shelf.</dd></div>
+            <div><dt><ScanBarcode size={20} /> At the label printer</dt><dd>Collect labels in the shared queue, review the sheet and print the generated PDF.</dd></div>
+          </dl>
+        </div>
+        <figure className="phone-figure">
+          <a href={phoneInventory.src} target="_blank" rel="noopener noreferrer" aria-label="Open the full mobile inventory screenshot"><Image src={phoneInventory} sizes="235px" alt="Actual mobile inventory screen with product search, stock totals, a product list and bottom navigation." /></a>
+          <figcaption><a href={phoneInventory.src} target="_blank" rel="noopener noreferrer">Mobile inventory <ArrowUpRight size={14} /></a></figcaption>
+        </figure>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

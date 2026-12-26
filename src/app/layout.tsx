@@ -2,41 +2,16 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const title = "PharmSync | Pharmacy Inventory & POS Software";
+const description = "Explore real PharmSync screens for receiving, checkout, lot-level expiry, reorder planning and daily reporting. Compare plans for your pharmacy team.";
 
 export const metadata: Metadata = {
-  title: "PharmSync — Pharmacy Inventory Management & POS Software",
-  description:
-    "Track pharmacy inventory in real time, automate reorders, and manage sales across every location with PharmSync's all-in-one pharmacy POS system.",
-  openGraph: {
-    title: "PharmSync — Pharmacy Inventory Management & POS Software",
-    description:
-      "Track pharmacy inventory in real time, automate reorders, and manage sales across every location.",
-    url: "https://pharmsync.com",
-    siteName: "PharmSync",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PharmSync",
-    description:
-      "Track pharmacy inventory in real time, automate reorders, and manage sales across every location.",
-  },
+  title, description,
+  openGraph: { title, description, url: "https://anguschik.github.io/pharmacy-website/", siteName: "PharmSync", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={`${inter.variable} overflow-x-hidden font-sans antialiased`}>
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body className={inter.variable}>{children}</body></html>;
 }

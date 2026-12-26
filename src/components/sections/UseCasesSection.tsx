@@ -1,73 +1,32 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import receiving from "@/assets/screens/receiving.webp";
 
-import { motion } from "framer-motion";
-import { Pill, FlaskConical, Building2, Heart, Microscope, MapPin } from "lucide-react";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { USE_CASES } from "@/lib/constants";
-
-const iconMap: Record<string, React.ElementType> = {
-  Pill,
-  FlaskConical,
-  Building2,
-  Heart,
-  Microscope,
-  MapPin,
-};
+const stages = [
+  { title: "Receive each lot", text: "Scan the product, select an existing lot or create one with the new expiry, then record how many packs arrived.", link: "receiving" },
+  { title: "Sell from eligible stock", text: "Checkout reduces the available quantity from the eligible lot that expires first. Each movement stays associated with the sale.", link: "transactions" },
+  { title: "Review what’s left", text: "Before the next order, look up remaining quantities and upcoming expiries for that same product.", link: "inventory" },
+];
 
 export function UseCasesSection() {
   return (
-    <SectionWrapper className="bg-gray-50">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-          Built for every type of pharmacy
-        </h2>
-        <p className="mt-4 text-lg text-gray-500">
-          Specialized workflows for your unique needs
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {USE_CASES.map((useCase, index) => {
-          const Icon = iconMap[useCase.icon];
-          return (
-            <motion.div
-              key={useCase.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.4 }}
-              whileHover={{ scale: 1.03 }}
-              className="group bg-white rounded-2xl p-6 border border-gray-200
-                         hover:border-brand-500/40 hover:shadow-lg transition-all duration-300
-                         cursor-pointer overflow-hidden relative"
-            >
-              {/* Colored top accent */}
-              <div className={`absolute top-0 left-0 right-0 h-1 ${useCase.color} opacity-80`} />
-
-              <motion.div
-                whileHover={{ scale: 1.15, rotate: 5 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                {Icon && (
-                  <Icon
-                    size={28}
-                    className="text-brand-500 mb-3 group-hover:text-brand-600 transition-colors"
-                  />
-                )}
-              </motion.div>
-              <h3 className="font-semibold text-gray-900">{useCase.title}</h3>
-              <p className="text-sm text-gray-500 mt-1 leading-relaxed">
-                {useCase.description}
-              </p>
-            </motion.div>
-          );
-        })}
+    <section className="content-section workflow-section" id="workflows">
+      <div className="site-wrap workflow-grid">
+        <div>
+          <p className="kicker">Receiving to checkout</p>
+          <h2>One barcode.<br />Two deliveries.</h2>
+          <p className="section-lead">A second case arrives with a different expiry date. Here’s how the stockroom, the counter and the buyer work from the same product record.</p>
+          <ol className="steps">{stages.map(stage => (
+            <li key={stage.title}><div><h3><a href={"#tour-" + stage.link}>{stage.title} <ArrowRight size={15} /></a></h3><p>{stage.text}</p></div></li>
+          ))}</ol>
+        </div>
+        <figure className="workflow-figure">
+          <a href={receiving.src} target="_blank" rel="noopener noreferrer" aria-label="Open the full check-in screen">
+            <Image src={receiving} alt="A sample delivery in Check-in with a selected product, recorded lot, incoming quantity and stock movement history." sizes="(max-width: 820px) 92vw, 52vw" />
+          </a>
+          <figcaption><strong>Check-in</strong> · Scanned product, lot assignment and movement history</figcaption>
+        </figure>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
