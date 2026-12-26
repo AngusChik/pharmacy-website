@@ -5,3 +5,5 @@ PharmSync's business website showcases pharmacy inventory and point-of-sale soft
 The product tour uses browser captures from the working pharmacy application with an isolated sample catalogue, sales and stock lots. Desktop and mobile captures live in `src/assets/screens/`. Capture the standard sidebar with store-specific messages removed. The homepage detail is a crop of the inventory capture. The custom branding example shows the dashboard header with fictional store details. Screenshots open in a shared in-page viewer with fit and actual-size controls.
 
 Plan prices and the monthly/annual comparison are maintained in the pricing section and `src/lib/constants.ts`. Evaluation links lead to product walkthroughs and the buyer’s checklist.
+
+The dedicated tour is served at `/pharmacy-website/product-tour/`. Both tour menus use the ordered entries in `src/lib/product-screens.ts`. The software comparison cites Canadian vendor plans and shows the date the monthly CAD rates were checked.

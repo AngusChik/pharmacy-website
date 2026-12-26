@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 const checks = [
   { role: "For the owner", task: "Open a daily report. Which products moved, how much sold, and what gross profit did the day generate?", link: "reports", action: "See daily reporting" },
@@ -13,7 +14,7 @@ export function BuyerGuideSection() {
         <div className="section-intro"><p className="kicker">Buyer’s checklist</p><h2>Evaluate it with your team.</h2>
           <p>Give each person a familiar task and use the product screens to compare it with today’s process.</p></div>
         <div className="role-grid">{checks.map(check => <article key={check.role}>
-          <h3>{check.role}</h3><p>{check.task}</p><a className="inline-action" href={"#tour-" + check.link}>{check.action} <ArrowRight size={15} /></a>
+          <h3>{check.role}</h3><p>{check.task}</p><SiteLink className="inline-action" href={"/product-tour/#tour-" + check.link}>{check.action} <ArrowRight size={15} /></SiteLink>
         </article>)}</div>
       </div>
     </section>

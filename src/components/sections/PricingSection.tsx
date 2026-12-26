@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ArrowRight, Check } from "lucide-react";
 import { PRICING_TIERS } from "@/lib/constants";
 
-const destinations = ["#tour-inventory", "#tour-reports", "#evaluation"];
+const destinations = ["/product-tour/#tour-inventory", "/product-tour/#tour-reports", "/#evaluation"];
 
 export function PricingSection() {
   const [annual, setAnnual] = useState(false);
@@ -13,7 +14,8 @@ export function PricingSection() {
       <div className="site-wrap">
         <div className="pricing-heading">
           <div className="section-intro"><p className="kicker">Pricing</p><h2>Compare PharmSync plans.</h2>
-            <p>Start with the size of your catalogue, the reports you need and the number of locations you operate.</p></div>
+            <p>All prices are in Canadian dollars (CAD). Choose a plan for your catalogue, reporting needs and number of locations.</p>
+            <a className="inline-action" href="#software-comparison">Compare with other software <ArrowRight size={15} /></a></div>
           <div className="billing-options" role="group" aria-label="Billing period">
             <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
             <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>Annual</button>
@@ -25,7 +27,7 @@ export function PricingSection() {
             <div className="price"><strong>${annual ? Math.round(tier.price * 0.8) : tier.price}</strong><span>{tier.priceNote}</span></div>
             <p className="billing-note">{tier.price === 0 ? "Free plan" : annual ? "Monthly equivalent, billed annually" : "Billed monthly"}</p>
             <ul>{tier.features.map(feature => <li key={feature}><Check size={15} />{feature}</li>)}</ul>
-            <a className="inline-action" href={destinations[index]}>{tier.cta} <ArrowRight size={15} /></a>
+            <SiteLink className="inline-action" href={destinations[index]}>{tier.cta} <ArrowRight size={15} /></SiteLink>
           </article>
         ))}</div>
       </div>

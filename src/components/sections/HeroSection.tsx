@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ArrowDown, ArrowRight, Maximize2, Monitor } from "lucide-react";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import inventoryDetail from "@/assets/screens/inventory-detail.webp";
@@ -12,7 +13,7 @@ export function HeroSection() {
           <h1>Know your stock.<br /><span>Plan your orders.</span></h1>
           <p className="hero-lead">Scan incoming deliveries, track what sells and see which lots expire next. With PharmSync, your buyer can check suggested orders against what’s already on the shelf.</p>
           <div className="hero-actions">
-            <a className="action primary" href="#product-tour">Take the product tour <ArrowRight size={17} /></a>
+            <SiteLink className="action primary" href="/product-tour/">Take the product tour <ArrowRight size={17} /></SiteLink>
             <a className="action secondary" href="#pricing">Compare plans <ArrowDown size={15} /></a>
           </div>
         </div>

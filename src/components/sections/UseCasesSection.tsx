@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import receiving from "@/assets/screens/receiving.webp";
 
@@ -18,7 +19,7 @@ export function UseCasesSection() {
           <h2>One barcode.<br />Two deliveries.</h2>
           <p className="section-lead">A second case arrives with a different expiry date. Here’s how the stockroom, the counter and the buyer work from the same product record.</p>
           <ol className="steps">{stages.map(stage => (
-            <li key={stage.title}><div><h3><a href={"#tour-" + stage.link}>{stage.title} <ArrowRight size={15} /></a></h3><p>{stage.text}</p></div></li>
+            <li key={stage.title}><div><h3><SiteLink href={"/product-tour/#tour-" + stage.link}>{stage.title} <ArrowRight size={15} /></SiteLink></h3><p>{stage.text}</p></div></li>
           ))}</ol>
         </div>
         <figure className="workflow-figure">

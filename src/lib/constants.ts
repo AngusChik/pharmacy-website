@@ -1,12 +1,14 @@
 import type { NavLink, PricingTier, FAQ, FooterColumn } from "@/types";
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Product tour", href: "#product-tour" },
-  { label: "Workflows", href: "#workflows" },
-  { label: "Branding", href: "#custom-branding" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Product tour", href: "/product-tour/" },
+  { label: "Workflows", href: "/#workflows" },
+  { label: "Branding", href: "/#custom-branding" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
+
+export const PROFESSIONAL_MONTHLY_CAD = 49;
 
 export const PRICING_TIERS: PricingTier[] = [
   {
@@ -26,7 +28,7 @@ export const PRICING_TIERS: PricingTier[] = [
   },
   {
     name: "Professional",
-    price: 49,
+    price: PROFESSIONAL_MONTHLY_CAD,
     priceNote: "/mo per location",
     description: "For growing pharmacies needing more power",
     features: [
@@ -69,6 +71,9 @@ export const FAQS: FAQ[] = [
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
-  { heading: "Software", links: [{ label: "Product tour", href: "#product-tour" }, { label: "Receiving & checkout", href: "#workflows" }, { label: "Stock control", href: "#stock-control" }] },
-  { heading: "Plan your rollout", links: [{ label: "Workstations & mobile", href: "#setup" }, { label: "Custom branding", href: "#custom-branding" }, { label: "Compare plans", href: "#pricing" }, { label: "Buyer’s checklist", href: "#evaluation" }, { label: "Common questions", href: "#faq" }] },
+  { heading: "Software", links: [
+    { label: "Product tour", href: "/product-tour/" }, { label: "Receiving & checkout", href: "/#workflows" },
+    { label: "Stock control", href: "/#stock-control" }, { label: "Software comparison", href: "/#software-comparison" },
+  ] },
+  { heading: "Plan your rollout", links: [{ label: "Workstations & mobile", href: "/#setup" }, { label: "Custom branding", href: "/#custom-branding" }, { label: "Compare plans", href: "/#pricing" }, { label: "Buyer’s checklist", href: "/#evaluation" }, { label: "Common questions", href: "/#faq" }] },
 ];

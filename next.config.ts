@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
+import { siteBasePath } from "./src/lib/site-path";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/pharmacy-website",
+  basePath: siteBasePath,
   trailingSlash: true,
   images: {
     unoptimized: true,
