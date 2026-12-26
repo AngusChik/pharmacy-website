@@ -11,7 +11,7 @@ export function HeroSection() {
         <div className="hero-copy">
           <p className="kicker">Pharmacy inventory &amp; POS software</p>
           <h1>Know your stock.<br /><span>Plan your orders.</span></h1>
-          <p className="hero-lead">Scan incoming deliveries, track what sells and see which lots expire next. With PharmSync, your buyer can check suggested orders against what’s already on the shelf.</p>
+          <p className="hero-lead">Scan incoming deliveries, track what sells and see which lots expire next. PharmSync uses past sales to forecast demand and suggest what to order after counting stock on hand and deliveries already due.</p>
           <div className="hero-actions">
             <SiteLink className="action primary" href="/product-tour/">Take the product tour <ArrowRight size={17} /></SiteLink>
             <a className="action secondary" href="#pricing">Compare plans <ArrowDown size={15} /></a>

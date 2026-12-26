@@ -81,6 +81,10 @@ export function ProductTour({ guided = false }: { guided?: boolean }) {
             {guided
               ? <div className="tour-notes"><h3>What to look for</h3><ul>{screen.inspect.map(note => <li key={note}>{note}</li>)}</ul></div>
               : <ScreenshotButton className="inline-action" screen={screen.id}><Maximize2 size={16} /> Open full screenshot</ScreenshotButton>}
+            {guided && screen.id === "reordering" && <div className="tour-forecast-links">
+              <ScreenshotButton className="inline-action" screen="forecast-review"><Maximize2 size={15} /> Inspect a sample forecast</ScreenshotButton>
+              <SiteLink className="inline-action" href="/#forecast-alerts">How forecasting alerts work <ArrowRight size={15} /></SiteLink>
+            </div>}
           </div>
           <figure className="tour-figure">
             <ScreenshotButton className="tour-capture" screen={screen.id} aria-label={"Enlarge " + screen.label + " screenshot"}>

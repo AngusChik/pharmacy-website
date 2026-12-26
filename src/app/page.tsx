@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/sections/HeroSection";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
+import { DemandForecastSection, ForecastAlertsSection } from "@/components/sections/ForecastSections";
 import { ProductTour } from "@/components/sections/ProductTour";
 import { UseCasesSection } from "@/components/sections/UseCasesSection";
 import { StockControlSection } from "@/components/sections/StockControlSection";
@@ -17,9 +18,11 @@ export default function Home() {
       <main id="main">
         <HeroSection />
         <FeatureGrid />
+        <DemandForecastSection />
         <ProductTour />
         <UseCasesSection />
         <StockControlSection />
+        <ForecastAlertsSection />
         <ResourcesSection />
         <BrandingSection />
         <PricingSection />

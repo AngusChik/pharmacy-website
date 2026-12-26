@@ -7,6 +7,9 @@ import reports from "@/assets/screens/reports.webp";
 import labels from "@/assets/screens/labels.webp";
 import mobileInventory from "@/assets/screens/mobile-inventory.webp";
 import brandedHeader from "@/assets/screens/branding-header.webp";
+import forecastHistory from "@/assets/screens/forecast-history.webp";
+import forecastReview from "@/assets/screens/forecast-review.webp";
+import forecastPriorities from "@/assets/screens/forecast-priorities.webp";
 
 export const productScreens = [
   {
@@ -42,10 +45,10 @@ export const productScreens = [
   {
     id: "reordering", label: "Reordering", image: reordering,
     heading: "Decide what to replenish before placing the order.",
-    detail: "Review recently purchased items, current stock and suggested quantities together. Staff can adjust quantities and check the supplier order preview before sending it.",
+    detail: "Review suggested quantities alongside current stock. PharmSync forecasts demand from past transactions and accounts for usable lots, supplier timing and confirmed deliveries. Staff can adjust quantities before sending the supplier order.",
     inspect: [
-      "Compare the quantity already on the shelf with the number suggested for purchase.",
-      "Adjust the order quantity before reviewing what will go to the supplier.",
+      "Compare the suggested quantity with stock on the shelf and units already due from the supplier.",
+      "Open the demand history behind an alert, then review the quantity and timing before placing an order.",
     ],
     alt: "Recently Purchased table with stock, suggested quantities and editable order quantities.",
   },
@@ -90,6 +93,18 @@ export const screenshots = [
   {
     id: "branding", label: "Custom branding", image: brandedHeader,
     alt: "Sample Pharmacy’s teal logo, name and contact details above its inventory totals.",
+  },
+  {
+    id: "forecast-history", label: "Demand history", image: forecastHistory,
+    alt: "Fabric bandages in the sample catalogue. The 90-day, 180-day and annual sales histories each indicate about 31 packs needed per month.",
+  },
+  {
+    id: "forecast-review", label: "Order recommendation", image: forecastReview,
+    alt: "PharmSync suggests ordering 23 packs of fabric bandages soon. Seven are on hand, four are incoming and coverage is about eight open days.",
+  },
+  {
+    id: "forecast-priorities", label: "Forecast alert board", image: forecastPriorities,
+    alt: "Review Suggestions groups sample products into Order now, Order soon, Wait for now and Needs attention, with a recommendation and coverage for each item.",
   },
 ] as const;
 

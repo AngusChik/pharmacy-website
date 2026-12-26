@@ -6,7 +6,7 @@ import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const title = "PharmSync | Pharmacy Inventory & POS Software";
-const description = "Explore real PharmSync screens for receiving, checkout, lot-level expiry, reorder planning and daily reporting. Compare plans for your pharmacy team.";
+const description = "Explore PharmSync inventory and POS software with demand forecasts from sales history, suggested stock levels, forecasting alerts and lot-level expiry tracking.";
 
 export const metadata: Metadata = {
   title, description,

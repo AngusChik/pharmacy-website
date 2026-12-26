@@ -7,3 +7,5 @@ The product tour uses browser captures from the working pharmacy application wit
 Plan prices and the monthly/annual comparison are maintained in the pricing section and `src/lib/constants.ts`. Evaluation links lead to product walkthroughs and the buyer’s checklist.
 
 The dedicated tour is served at `/pharmacy-website/product-tour/`. Both tour menus use the ordered entries in `src/lib/product-screens.ts`. The software comparison cites Canadian vendor plans and shows the date the monthly CAD rates were checked.
+
+The demand forecasting and alert sections use captures from Review Suggestions in the same application. The fabric bandage example uses a fictional transaction ledger. Its 30-day forecast of 30.63 packs, three-pack buffer, seven usable packs and four confirmed incoming packs produced a suggested order of 23.
