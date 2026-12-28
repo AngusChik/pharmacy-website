@@ -1,67 +1,80 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Boxes, CalendarClock, ChartColumn, PackageOpen, ReceiptText, ShoppingCart, Tags } from "lucide-react";
+import { GuidedChapter } from "@/components/sections/GuidedChapter";
 import { productScreens } from "@/lib/product-screens";
+import { LotExample } from "./LotExample";
 
 const icons = { inventory: Boxes, receiving: PackageOpen, transactions: ReceiptText, reordering: ShoppingCart, expiry: CalendarClock, reports: ChartColumn, labels: Tags };
 
 export function TourContents() {
-  const nav = useRef<HTMLElement>(null);
-  const [current, setCurrent] = useState<string | null>(null);
+  const [hash, setHash] = useState<string | null>(null);
+  const tabs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const enhanced = hash !== null;
+  const sampleSale = hash === "#lot-example";
+  const current = sampleSale ? "#tour-receiving" : hash;
+  const active = productScreens.find(screen => "#tour-" + screen.id === current) ?? productScreens[0];
 
   useEffect(() => {
-    const menu = nav.current;
-    if (!menu) return;
-    const entries = Array.from(menu.querySelectorAll("a"), link => ({
-      link, section: document.getElementById(link.hash.slice(1)),
-    }));
-    let previous: HTMLAnchorElement | null = null;
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      if (!menu) return;
-      const readingLine = menu.getBoundingClientRect().bottom + 48;
-      let active = entries[0].link;
-      for (const { link, section } of entries) {
-        if (section && section.getBoundingClientRect().top > readingLine) break;
-        active = link;
-      }
-      if (active === previous) return;
-      previous = active;
-      setCurrent(active.hash);
-      // Keep the current link in the mobile strip without moving the document.
-      const left = active.offsetLeft - 4;
-      const right = active.offsetLeft + active.offsetWidth + 4;
-      if (left < menu.scrollLeft) menu.scrollLeft = left;
-      else if (right > menu.scrollLeft + menu.clientWidth) menu.scrollLeft = right - menu.clientWidth;
+    function syncHash() {
+      setHash(window.location.hash);
     }
-
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    function resize() {
-      previous = null;
-      schedule();
-    }
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", resize);
-    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
-  return <nav className="studio-contents" id="tour-contents" aria-label="Tour sections" ref={nav}>
-    {productScreens.map(screen => {
-      const Icon = icons[screen.id];
-      const href = "#tour-" + screen.id;
-      return <a key={screen.id} href={href} aria-current={current === href ? "location" : undefined}>
-        <Icon size={17} aria-hidden="true" />{screen.label}
-      </a>;
-    })}
-  </nav>;
+  function select(index: number) {
+    const next = "#tour-" + productScreens[index].id;
+    if (next !== window.location.hash) {
+      window.history.pushState(window.history.state, "", next);
+      setHash(next);
+    }
+    tabs.current[index]?.focus({ preventScroll: true });
+  }
+
+  function navigate(event: KeyboardEvent<HTMLAnchorElement>, index: number) {
+    const count = productScreens.length;
+    const positions: Record<string, number> = {
+      ArrowRight: (index + 1) % count,
+      ArrowLeft: (index + count - 1) % count,
+      Home: 0,
+      End: count - 1,
+      " ": index,
+    };
+    const next = positions[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(next);
+  }
+
+  return <>
+    <div className="studio-contents" role={enhanced ? "tablist" : "navigation"} aria-label="Pharmacy software screens">
+      {productScreens.map((screen, index) => {
+        const Icon = icons[screen.id];
+        const selected = active.id === screen.id;
+        const panel = "tour-" + screen.id;
+        return <a key={screen.id} href={"#" + panel} id={"tab-" + screen.id} role={enhanced ? "tab" : undefined}
+          ref={link => { tabs.current[index] = link; }} aria-selected={enhanced ? selected : undefined}
+          aria-controls={selected && sampleSale ? "lot-example" : panel} tabIndex={enhanced && !selected ? -1 : 0}
+          onClick={event => { event.preventDefault(); select(index); }}
+          onKeyDown={event => navigate(event, index)}>
+          <Icon size={17} aria-hidden="true" />{screen.label}
+        </a>;
+      })}
+    </div>
+    <div className="studio-stage" data-static={!enhanced || undefined}>
+      {productScreens.map(screen => (
+        <div className="studio-panel" id={"tour-" + screen.id} key={screen.id}
+          role={enhanced ? "tabpanel" : "region"} aria-labelledby={"tab-" + screen.id} tabIndex={0}
+          hidden={enhanced && (sampleSale || active.id !== screen.id)}>
+          <GuidedChapter screen={screen} />
+        </div>
+      ))}
+      <div className="studio-panel" id="lot-example" role={enhanced ? "tabpanel" : "region"} aria-labelledby="tab-receiving" tabIndex={0} hidden={enhanced && !sampleSale}>
+        <LotExample />
+      </div>
+    </div>
+  </>;
 }

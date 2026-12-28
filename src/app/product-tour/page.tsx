@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { GuidedChapter } from "@/components/sections/GuidedChapter";
 import { ScreenshotViewer } from "@/components/ui/ScreenshotViewer";
 import { SiteLink } from "@/components/ui/SiteLink";
-import { productScreens } from "@/lib/product-screens";
-import { LotExample } from "./LotExample";
 import { TourContents } from "./TourContents";
 import "./tour.css";
 
@@ -22,27 +19,23 @@ export const metadata: Metadata = {
 export default function ProductTourPage() {
   return (
     <ScreenshotViewer>
-      <main id="main">
-        <div id="top">
-          <section className="tour-studio" id="product-tour" aria-labelledby="tour-title">
-            <div className="studio-wrap">
-              <header className="tour-heading">
-                <div>
-                  <p className="kicker">Interactive product tour</p>
-                  <h1 id="tour-title">A shift inside <span>PharmSync.</span></h1>
-                </div>
-                <div className="studio-intro">
-                  <p>Scroll from the first stock check to the final shelf label, or jump to a workflow below.</p>
-                  <SiteLink className="inline-action" href="/#software-comparison">Compare software <ArrowRight size={15} /></SiteLink>
-                </div>
-              </header>
-              <TourContents />
-              {productScreens.map((screen, index) => <GuidedChapter key={screen.id} screen={screen} first={index === 0} />)}
+      <main id="main" className="tour-studio" aria-labelledby="tour-title">
+        <div className="studio-wrap" id="product-tour">
+          <header className="tour-heading" id="top">
+            <div>
+              <p className="kicker">Interactive product tour</p>
+              <h1 id="tour-title">
+                <span className="studio-title">A shift inside <span>PharmSync.</span></span>
+                <span className="studio-title-short">Product tour</span>
+              </h1>
             </div>
-          </section>
+            <SiteLink className="inline-action" href="/#software-comparison">Compare software <ArrowRight size={15} /></SiteLink>
+          </header>
+          <TourContents />
         </div>
-        <LotExample />
-        <noscript><style>{`.studio-tools, .studio-open-image, .studio-pins, .studio-caption, .tour-notes button, .studio-related .screenshot-trigger, .lot-control { display: none !important; }`}</style></noscript>
+        <noscript><style>{`
+          .studio-tools, .studio-open-image, .studio-pins, .tour-notes, .studio-related .screenshot-trigger, .lot-control { display: none; }
+        `}</style></noscript>
       </main>
     </ScreenshotViewer>
   );

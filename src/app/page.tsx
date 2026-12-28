@@ -11,6 +11,7 @@ import { ComparisonSection } from "@/components/sections/ComparisonSection";
 import { BuyerGuideSection } from "@/components/sections/BuyerGuideSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { ScreenshotViewer } from "@/components/ui/ScreenshotViewer";
+import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
         <BuyerGuideSection />
         <FAQSection />
       </main>
+      <Footer />
     </ScreenshotViewer>
   );
 }
