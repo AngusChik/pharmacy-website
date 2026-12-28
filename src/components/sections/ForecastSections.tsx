@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, ArrowRight, Maximize2 } from "lucide-react";
-import demandHistory from "@/assets/screens/forecast-history.webp";
+import recommendation from "@/assets/screens/forecast-review.webp";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import { SiteLink } from "@/components/ui/SiteLink";
 
@@ -26,13 +26,13 @@ export function DemandForecastSection() {
             <a className="inline-action" href="#forecast-alerts">See forecasting alerts <ArrowDown size={15} /></a>
           </div>
           <figure className="forecast-screen">
-            <ScreenshotButton screen="forecast-history" aria-label="Enlarge the sample demand history">
-              <Image src={demandHistory} sizes="(max-width: 820px) 92vw, 48vw"
-                alt="PharmSync compares the last 90 days, 180 days and year of sample bandage sales. All three point to about 31 packs a month." />
+            <ScreenshotButton screen="forecast-review" aria-label="Explore the sample order recommendation">
+              <Image src={recommendation} sizes="(max-width: 820px) 92vw, 48vw"
+                alt="PharmSync recommends 23 packs of fabric bandages by December 29, with seven on hand and four due." />
             </ScreenshotButton>
             <figcaption>
-              <span>Demand history · Sample transactions</span>
-              <ScreenshotButton screen="forecast-history" aria-label="Open the demand history screenshot at full size">Full size <Maximize2 size={14} /></ScreenshotButton>
+              <span>Sample order</span>
+              <ScreenshotButton screen="forecast-history" aria-label="Open the demand history screenshot">Demand history <Maximize2 size={14} /></ScreenshotButton>
             </figcaption>
           </figure>
         </div>

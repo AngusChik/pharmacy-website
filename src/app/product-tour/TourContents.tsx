@@ -227,7 +227,7 @@ function ForecastExample() {
         ].map(([amount, label]) => <div key={label}><dt>{label}</dt><dd>{amount}</dd></div>)}
       </dl>
       <div className="forecast-actions">
-        <ScreenshotButton screen="forecast-review" className="inline-action" aria-label="Inspect a sample forecast"><Maximize2 size={16} />Sample forecast</ScreenshotButton>
+        <ScreenshotButton screen="forecast-review" className="inline-action"><Maximize2 size={16} />Order recommendation</ScreenshotButton>
         <SiteLink className="inline-action" href="/#forecast-alerts">Forecasting alerts <ArrowRight size={16} /></SiteLink>
       </div>
     </div>

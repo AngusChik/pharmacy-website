@@ -9,6 +9,7 @@ import mobileInventory from "@/assets/screens/mobile-inventory.webp";
 import brandedHeader from "@/assets/screens/branding-header.webp";
 import forecastHistory from "@/assets/screens/forecast-history.webp";
 import forecastReview from "@/assets/screens/forecast-review.webp";
+import forecastBreakdown from "@/assets/screens/forecast-breakdown.webp";
 import forecastPriorities from "@/assets/screens/forecast-priorities.webp";
 
 export const productScreens = [
@@ -114,7 +115,11 @@ export const screenshots = [
   },
   {
     id: "forecast-review", label: "Order recommendation", image: forecastReview,
-    alt: "PharmSync suggests ordering 23 packs of fabric bandages soon. Seven are on hand, four are incoming and coverage is about eight open days.",
+    alt: "Order 23 packs of fabric bandages by Dec 29, 2026. Seven are on hand and four are incoming, covering about eight open days.",
+  },
+  {
+    id: "forecast-breakdown", label: "Order breakdown", image: forecastBreakdown,
+    alt: "31 packs of forecast demand plus 3 for safety, less 7 on hand and 4 incoming, leaves 23 to order. The estimated stock gap is Jan 5, 2027.",
   },
   {
     id: "forecast-priorities", label: "Forecast alert board", image: forecastPriorities,
