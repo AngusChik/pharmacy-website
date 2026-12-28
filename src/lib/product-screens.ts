@@ -19,7 +19,7 @@ export const productScreens = [
     tourSummary: "Scan a barcode or search by name to see stock and the next expiry. Open the product to check each lot.",
     detail: "Search by name or barcode to see the quantity on hand, its department and the next expiry date. Open the product when you need the underlying lot details.",
     inspect: [
-      { label: "Find a product", x: 31, y: 12, text: "Scan a barcode or enter a product name here. The department filter beside the search field narrows the list." },
+      { label: "Find a product", x: 31, y: 12, frameWidth: 52, text: "Scan a barcode or enter a product name here. The department filter beside the search field narrows the list." },
       { label: "Check stock and expiry", x: 73, y: 31, text: "The first row shows 24 units of acetaminophen 500 mg. The next expiry is June 24, 2027." },
     ],
     alt: "Inventory list with product names, barcodes, departments, quantities on hand and expiry dates.",
@@ -68,7 +68,7 @@ export const productScreens = [
     detail: "Find expired or short-dated lots, collect the affected stock and review the quantities before removal. Recorded losses can feed a business loss report.",
     inspect: [
       { label: "Find the overdue lot", x: 27, y: 53, frameWidth: 34, text: "The vitamin D3 lot is 12 days overdue with four units at risk. Match the barcode on the shelf." },
-      { label: "Review the collection", x: 72, y: 15, text: "The collection starts at zero. Add the stock removed from the shelf and review the count before recording the loss." },
+      { label: "Review the collection", x: 72, y: 15, frameWidth: 51, text: "The collection starts at zero. Add the stock removed from the shelf and review the count before recording the loss." },
     ],
     alt: "Stock Expiry workspace with a collection draft and a matching expired vitamin lot.",
   },
@@ -92,7 +92,7 @@ export const productScreens = [
     detail: "Staff add products to the shared queue, check the number of copies and preview the sheet before generating the print PDF.",
     inspect: [
       { label: "Set the copy counts", x: 48, y: 23, text: "Three products are in the shared queue. Each is set to two copies, making six shelf labels for this print run." },
-      { label: "Inspect the print sheet", x: 79, y: 28, text: "Check where the six labels will print, along with their prices and barcodes, before generating the PDF." },
+      { label: "Inspect the print sheet", x: 79, y: 28, frameWidth: 34, text: "Check where the six labels will print, along with their prices and barcodes, before generating the PDF." },
     ],
     alt: "Shared label queue next to a print sheet preview containing three example product labels.",
   },
