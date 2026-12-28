@@ -2,15 +2,12 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { ArrowRight, Boxes, CalendarClock, ChartColumn, Maximize2, PackageOpen, ReceiptText, ShoppingCart, Tags } from "lucide-react";
+import { ArrowRight, Maximize2 } from "lucide-react";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import { productScreens } from "@/lib/product-screens";
-import { GuidedChapter } from "./GuidedChapter";
 
-const chapterIcons = { inventory: Boxes, receiving: PackageOpen, transactions: ReceiptText, reordering: ShoppingCart, expiry: CalendarClock, reports: ChartColumn, labels: Tags };
-
-export function ProductTour({ guided = false }: { guided?: boolean }) {
+export function ProductTour() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLAnchorElement | null)[]>([]);
   const screen = productScreens[active];
@@ -52,53 +49,37 @@ export function ProductTour({ guided = false }: { guided?: boolean }) {
   }
 
   return (
-    <section className={guided ? "guided-tour tour-studio" : "content-section tour-section"} id="product-tour" aria-labelledby="tour-title">
-      <div className={guided ? "studio-wrap" : "site-wrap"}>
+    <section className="content-section tour-section" id="product-tour" aria-labelledby="tour-title">
+      <div className="site-wrap">
         <header className="tour-heading">
-          {guided ? <>
-            <div>
-              <p className="kicker">Interactive product tour</p>
-              <h1 id="tour-title">A shift inside <span>PharmSync.</span></h1>
-            </div>
-            <div className="studio-intro">
-              <p>From the first stock check to the final shelf label, follow seven workflows inside the software.</p>
-              <SiteLink className="inline-action" href="/#software-comparison">Compare software <ArrowRight size={15} /></SiteLink>
-            </div>
-          </> : <>
-            <div className="section-intro">
-              <p className="kicker">Product tour</p>
-              <h2 id="tour-title">Inside the pharmacy workspace.</h2>
-              <p>Choose a task for a quick look, or take the guided tour to see what to check on each screen.</p>
-            </div>
-            <SiteLink className="action secondary" href="/product-tour/">Open the full product tour <ArrowRight size={16} /></SiteLink>
-          </>}
+          <div className="section-intro">
+            <p className="kicker">Product tour</p>
+            <h2 id="tour-title">Inside the pharmacy workspace.</h2>
+            <p>Choose a task for a quick look, or take the guided tour to see what to check on each screen.</p>
+          </div>
+          <SiteLink className="action secondary" href="/product-tour/">Open the full product tour <ArrowRight size={16} /></SiteLink>
         </header>
-        <div className={guided ? "studio-tabs" : "tour-tabs"} role="tablist" aria-label="Pharmacy software screens">
-          {productScreens.map((item, i) => {
-            const Icon = chapterIcons[item.id];
-            return <a key={item.id} ref={el => { tabs.current[i] = el; }} id={"tour-" + item.id} href={"#tour-" + item.id} role="tab"
+        <div className="tour-tabs" role="tablist" aria-label="Pharmacy software screens">
+          {productScreens.map((item, i) => (
+            <a key={item.id} ref={el => { tabs.current[i] = el; }} id={"tour-" + item.id} href={"#tour-" + item.id} role="tab"
               aria-selected={i === active} aria-controls="tour-panel" tabIndex={i === active ? 0 : -1}
-              onClick={event => { event.preventDefault(); select(i); }} onKeyDown={event => navigate(event, i)}>
-              {guided && <Icon size={17} aria-hidden="true" />}{item.label}
-            </a>;
-          })}
+              onClick={event => { event.preventDefault(); select(i); }} onKeyDown={event => navigate(event, i)}>{item.label}</a>
+          ))}
         </div>
-        <div className={guided ? "studio-chapter" : "tour-panel"} role="tabpanel" tabIndex={0} id="tour-panel" aria-labelledby={"tour-" + screen.id}>
-          {guided ? <GuidedChapter key={screen.id} screen={screen} index={active} onStep={stepTo} /> : <>
-            <div className="tour-explanation">
-              <h3>{screen.heading}</h3>
-              <p>{screen.detail}</p>
-              <ScreenshotButton className="inline-action" screen={screen.id}><Maximize2 size={16} /> Open full screenshot</ScreenshotButton>
-            </div>
-            <figure className="tour-figure">
-              <ScreenshotButton className="tour-capture" screen={screen.id} aria-label={"Enlarge " + screen.label + " screenshot"}>
-                <Image key={screen.id} src={screen.image} alt={screen.alt} loading="eager" sizes="(max-width: 820px) 92vw, 64vw" />
-              </ScreenshotButton>
-            </figure>
-          </>}
+        <div className="tour-panel" role="tabpanel" tabIndex={0} id="tour-panel" aria-labelledby={"tour-" + screen.id}>
+          <div className="tour-explanation">
+            <h3>{screen.heading}</h3>
+            <p>{screen.detail}</p>
+            <ScreenshotButton className="inline-action" screen={screen.id}><Maximize2 size={16} /> Open full screenshot</ScreenshotButton>
+          </div>
+          <figure className="tour-figure">
+            <ScreenshotButton className="tour-capture" screen={screen.id} aria-label={"Enlarge " + screen.label + " screenshot"}>
+              <Image key={screen.id} src={screen.image} alt={screen.alt} loading="eager" sizes="(max-width: 820px) 92vw, 64vw" />
+            </ScreenshotButton>
+          </figure>
         </div>
         <noscript><div className="no-script-screens">{productScreens.map(item => (
-          <details key={item.id}><summary>{item.label} screenshot</summary>{guided && <p>{item.detail}</p>}<Image src={item.image} alt={item.alt} /></details>
+          <details key={item.id}><summary>{item.label} screenshot</summary><Image src={item.image} alt={item.alt} /></details>
         ))}</div></noscript>
       </div>
     </section>

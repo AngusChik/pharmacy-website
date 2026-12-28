@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { ProductTour } from "@/components/sections/ProductTour";
+import { ArrowRight } from "lucide-react";
+import { GuidedChapter } from "@/components/sections/GuidedChapter";
 import { ScreenshotViewer } from "@/components/ui/ScreenshotViewer";
+import { SiteLink } from "@/components/ui/SiteLink";
+import { productScreens } from "@/lib/product-screens";
 import { LotExample } from "./LotExample";
+import { TourContents } from "./TourContents";
 import "./tour.css";
 
 const title = "Product Tour | PharmSync";
@@ -19,9 +23,26 @@ export default function ProductTourPage() {
   return (
     <ScreenshotViewer>
       <main id="main">
-        <div id="top"><ProductTour guided /></div>
+        <div id="top">
+          <section className="tour-studio" id="product-tour" aria-labelledby="tour-title">
+            <div className="studio-wrap">
+              <header className="tour-heading">
+                <div>
+                  <p className="kicker">Interactive product tour</p>
+                  <h1 id="tour-title">A shift inside <span>PharmSync.</span></h1>
+                </div>
+                <div className="studio-intro">
+                  <p>Scroll from the first stock check to the final shelf label, or jump to a workflow below.</p>
+                  <SiteLink className="inline-action" href="/#software-comparison">Compare software <ArrowRight size={15} /></SiteLink>
+                </div>
+              </header>
+              <TourContents />
+              {productScreens.map((screen, index) => <GuidedChapter key={screen.id} screen={screen} first={index === 0} />)}
+            </div>
+          </section>
+        </div>
         <LotExample />
-        <noscript><style>{`.tour-studio .studio-tabs, .studio-chapter, .lot-control { display: none; }`}</style></noscript>
+        <noscript><style>{`.studio-tools, .studio-open-image, .studio-pins, .studio-caption, .tour-notes button, .studio-related .screenshot-trigger, .lot-control { display: none !important; }`}</style></noscript>
       </main>
     </ScreenshotViewer>
   );

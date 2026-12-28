@@ -6,7 +6,7 @@ The product tour uses browser captures from the working pharmacy application wit
 
 Plan prices and the monthly/annual comparison are maintained in the pricing section and `src/lib/constants.ts`. Evaluation links lead to product walkthroughs and the buyer’s checklist.
 
-The dedicated tour is served at `/pharmacy-website/product-tour/`. Both tour menus use the ordered entries in `src/lib/product-screens.ts`. Each guided close-up uses an `x` and `y` percentage of the original screenshot. The optional `frameWidth` gives the percentage of the image to show on phones when related fields need to stay together. The two-lot sale below the tour uses sample quantities.
+The dedicated tour at `/pharmacy-website/product-tour/` shows all seven workflows on one scrolling page. The contents links jump to permanent `#tour-<id>` sections. The tour and the homepage preview use the same order from `src/lib/product-screens.ts`. Each guided close-up uses an `x` and `y` percentage of the original screenshot. The optional `frameWidth` gives the percentage of the image to show on phones when related fields need to stay together. The two-lot sale below the tour uses sample quantities.
 
 The software comparison cites Canadian vendor plans and shows the date the monthly CAD rates were checked.
 
