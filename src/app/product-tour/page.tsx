@@ -73,7 +73,7 @@ export default function ProductTourPage() {
         <Closing />
         <noscript><style>{`
           .studio-tools, .studio-open-image, .studio-pins, .tour-notes, .forecast-break .screenshot-trigger, .lot-control, .opening-reveal { display: none; }
-          .tour-studio .tour-opening::after, .tour-studio .studio-chapter::after { content: none; }
+          .tour-studio .tour-opening::after, .tour-studio .studio-chapter .chapter-track::after { content: none; }
           .opening-devices button { display: none; }
           .studio-contents .tour-count { visibility: hidden; }
         `}</style></noscript>

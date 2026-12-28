@@ -47,52 +47,54 @@ export function GuidedChapter({ screen, number, step }: { screen: Screen; number
   }
 
   return <section className="studio-chapter" id={"tour-" + screen.id} aria-labelledby={screen.id + "-title"}>
-    <div className="chapter-scene">
-      <div className="chapter-layout">
-        <header className="chapter-heading">
-          <p className="scene-label"><span>0{number}</span>{screen.label}</p>
-          <h2 id={screen.id + "-title"}>{screen.chapterTitle}</h2>
-        </header>
-        <figure className="studio-window">
-          <div className="studio-shot" style={lens} data-manual={manual?.view}>
-            <Image className="studio-image" src={screen.image} alt={screen.alt} loading={number === 1 ? "eager" : "lazy"} sizes="(max-width: 820px) 95vw, 65vw" />
-            <ScreenshotButton className="studio-open-image" screen={screen.id}><span className="sr-only">Enlarge {screen.label} screenshot</span></ScreenshotButton>
-            <div className="studio-pins">
-              {screen.inspect.map((item, i) => (
-                <button key={item.label} className="studio-pin" type="button" hidden={view !== 0 && view !== i + 1}
-                  ref={pin => { pins.current[i] = pin; }}
-                  aria-label={"Inspect " + item.label} aria-pressed={view === i + 1} aria-controls={noteId}
-                  style={{ left: item.x + "%", top: item.y + "%" }} onClick={() => inspect(i + 1)}>
-                  <span>{i + 1}</span>
-                </button>
-              ))}
+    <div className="chapter-track">
+      <div className="chapter-scene">
+        <div className="chapter-layout">
+          <header className="chapter-heading">
+            <p className="scene-label"><span>0{number}</span>{screen.label}</p>
+            <h2 id={screen.id + "-title"}>{screen.chapterTitle}</h2>
+          </header>
+          <figure className="studio-window">
+            <div className="studio-shot" style={lens} data-manual={manual?.view}>
+              <Image className="studio-image" src={screen.image} alt={screen.alt} loading={number === 1 ? "eager" : "lazy"} sizes="(max-width: 820px) 95vw, 65vw" />
+              <ScreenshotButton className="studio-open-image" screen={screen.id}><span className="sr-only">Enlarge {screen.label} screenshot</span></ScreenshotButton>
+              <div className="studio-pins">
+                {screen.inspect.map((item, i) => (
+                  <button key={item.label} className="studio-pin" type="button" hidden={view !== 0 && view !== i + 1}
+                    ref={pin => { pins.current[i] = pin; }}
+                    aria-label={"Inspect " + item.label} aria-pressed={view === i + 1} aria-controls={noteId}
+                    style={{ left: item.x + "%", top: item.y + "%" }} onClick={() => inspect(i + 1)}>
+                    <span>{i + 1}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-          <figcaption className="studio-toolbar">
-            <span className="studio-sample">{screen.label} · Sample data</span>
-            <div className="studio-tools">
-              {view !== 0 && <button type="button" onClick={resetView} aria-label="Reset to the whole screen"><RotateCcw size={15} /><span>Reset</span></button>}
-              <ScreenshotButton screen={screen.id} aria-label={"Open full " + screen.label + " screenshot"}><Maximize2 size={15} /><span>Expand</span></ScreenshotButton>
+            <figcaption className="studio-toolbar">
+              <span className="studio-sample">{screen.label} · Sample data</span>
+              <div className="studio-tools">
+                {view !== 0 && <button type="button" onClick={resetView} aria-label="Reset to the whole screen"><RotateCcw size={15} /><span>Reset</span></button>}
+                <ScreenshotButton screen={screen.id} aria-label={"Open full " + screen.label + " screenshot"}><Maximize2 size={15} /><span>Expand</span></ScreenshotButton>
+              </div>
+            </figcaption>
+          </figure>
+          <div className="studio-guide">
+            <div className="studio-chapter-detail" id={noteId} aria-live={manual ? "polite" : "off"} aria-atomic="true">
+              {[screen.tourSummary, ...screen.inspect.map(item => item.text)].map((text, i) =>
+                <p key={text} aria-hidden={i !== view}>{text}</p>)}
             </div>
-          </figcaption>
-        </figure>
-        <div className="studio-guide">
-          <div className="studio-chapter-detail" id={noteId} aria-live={manual ? "polite" : "off"} aria-atomic="true">
-            {[screen.tourSummary, ...screen.inspect.map(item => item.text)].map((text, i) =>
-              <p key={text} aria-hidden={i !== view}>{text}</p>)}
+            <div className="tour-notes">
+              <ol aria-label={"Guided close-ups for " + screen.label}>{screen.inspect.map((item, i) => (
+                <li key={item.label}>
+                  <button type="button" aria-pressed={view === i + 1} aria-controls={noteId} onClick={() => inspect(i + 1)}>
+                    <span className="studio-point-number" aria-hidden="true">{i + 1}</span>{item.label}
+                  </button>
+                </li>
+              ))}</ol>
+            </div>
+            {screen.id === "receiving" && <a className="inline-action" href="#lot-example">Try the two-lot sale <ArrowDown size={15} /></a>}
+            {screen.id === "reordering" && <a className="inline-action" href="#order-example">See the forecast <ArrowDown size={15} /></a>}
+            {screen.id === "labels" && <SiteLink className="inline-action" href="/#pricing">Compare plans <ArrowRight size={15} /></SiteLink>}
           </div>
-          <div className="tour-notes">
-            <ol aria-label={"Guided close-ups for " + screen.label}>{screen.inspect.map((item, i) => (
-              <li key={item.label}>
-                <button type="button" aria-pressed={view === i + 1} aria-controls={noteId} onClick={() => inspect(i + 1)}>
-                  <span className="studio-point-number" aria-hidden="true">{i + 1}</span>{item.label}
-                </button>
-              </li>
-            ))}</ol>
-          </div>
-          {screen.id === "receiving" && <a className="inline-action" href="#lot-example">Try the two-lot sale <ArrowDown size={15} /></a>}
-          {screen.id === "reordering" && <a className="inline-action" href="#order-example">See the forecast <ArrowDown size={15} /></a>}
-          {screen.id === "labels" && <SiteLink className="inline-action" href="/#pricing">Compare plans <ArrowRight size={15} /></SiteLink>}
         </div>
       </div>
     </div>

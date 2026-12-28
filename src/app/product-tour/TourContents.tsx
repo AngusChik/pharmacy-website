@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowRight, ArrowUp, Maximize2 } from "lucide-react";
 import { GuidedChapter } from "@/components/sections/GuidedChapter";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
@@ -9,6 +10,8 @@ import { productScreens } from "@/lib/product-screens";
 import { LotExample } from "./LotExample";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
+// Scroll distance shared by two consecutive screens, measured in scene heights.
+const handoffLength = .58;
 
 // Smooth the beginning and end of a move without changing the page's scroll speed.
 function ease(from: number, to: number, value: number) {
@@ -25,60 +28,95 @@ function useTourProgress() {
     const root = nav.closest("main")!;
     const opening = root.querySelector<HTMLElement>(".tour-opening")!;
     const chapters = Array.from(root.querySelectorAll<HTMLElement>(".studio-chapter"));
+    const scenes = chapters.map(node => node.querySelector<HTMLElement>(".chapter-scene")!);
     const breaks = Array.from(root.querySelectorAll<HTMLElement>(".tour-break, .tour-ending"));
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const phone = window.matchMedia("(max-width: 680px)");
+    root.style.setProperty("--handoff", String(handoffLength));
     let frame = 0;
     let lastChapter = -1;
     let lastStep = -1;
+    let cameraY = window.scrollY;
+    let lastTime = 0;
+    let snap = true;
+    let latestLink = 0;
 
-    function paint() {
+    function paint(time: number) {
       frame = 0;
       const height = window.innerHeight;
       const bar = nav.offsetHeight;
       const intro = opening.getBoundingClientRect();
       const lead = opening.firstElementChild!.clientHeight;
-      const bounds = chapters.map(chapter => ({
+      const bounds = chapters.map((chapter, i) => ({
         rect: chapter.getBoundingClientRect(),
-        sceneHeight: chapter.firstElementChild!.clientHeight,
+        sceneHeight: scenes[i].clientHeight,
+        joinsNext: chapter.hasAttribute("data-join"),
       }));
       const pauses = breaks.map(section => section.getBoundingClientRect());
       const start = bounds[0].rect.top;
       const end = bounds[bounds.length - 1].rect.bottom;
-      const readingLine = bar + (height - bar) * .4;
       let current = 0;
       let step = 0;
 
-      if (intro.bottom >= -height) {
-        const travel = intro.height - lead;
-        const unfold = travel > 1 ? ease(0, .93, -intro.top / travel) : 0;
-        opening.style.setProperty("--unfold", unfold.toFixed(4));
-      }
+      // Only ease the artwork. The document, anchors and progress bar always
+      // follow native scrolling, including on touchscreens and trackpads.
+      const distance = window.scrollY - cameraY;
+      const jump = snap || !motion.matches || Math.abs(distance) > height * .72;
+      const dt = Math.min(34, time - lastTime);
+      lastTime = time;
+      cameraY += jump ? distance : distance * (1 - Math.exp(-dt / 74));
+      if (Math.abs(window.scrollY - cameraY) < .3) cameraY = window.scrollY;
+      const lag = window.scrollY - cameraY;
+      root.toggleAttribute("data-cut", jump);
+      snap = false;
 
-      for (const [index, { rect, sceneHeight }] of bounds.entries()) {
-        if (rect.top <= readingLine) current = index;
-        if (rect.bottom < 0 || rect.top > height) continue;
+      const travel = intro.height - lead;
+      const unfold = travel > 1 ? ease(0, .94, -(intro.top + lag) / travel) : 0;
+      opening.style.setProperty("--unfold", unfold.toFixed(4));
+      opening.toggleAttribute("data-revealed", unfold >= .46);
+
+      for (const [index, { rect, sceneHeight, joinsNext }] of bounds.entries()) {
         const node = chapters[index];
-        const travel = rect.height - sceneHeight;
-        const progress = travel > 1 ? clamp((bar - rect.top) / travel) : 0;
-        const arriving = motion.matches ? ease(.04, .85, (rect.top - bar) / (height - bar)) : 0;
-        const leaving = motion.matches ? ease(.05, .95, (height - rect.bottom) / (height - bar)) : 0;
+        const joinsPrevious = bounds[index - 1]?.joinsNext;
+        const overlapHeight = sceneHeight * handoffLength;
+        const waiting = joinsPrevious && rect.top - bar > overlapHeight / 2;
+        const past = joinsNext && rect.bottom - bar <= overlapHeight / 2;
 
-        // Wider screens can pan directly. Pull back between the tighter phone
-        // crops so the selected point stays inside the frame during the move.
+        // Keep one interactive screen at a time while two sticky tracks overlap.
+        if (waiting || past) {
+          const side = waiting ? "next" : "past";
+          if (node.dataset.side !== side) node.dataset.side = side;
+        } else {
+          node.removeAttribute("data-side");
+        }
+        if (joinsPrevious ? !waiting : rect.top <= bar + (height - bar) * .4) current = index;
+        if (rect.bottom < 0 || rect.top > height) continue;
+
+        const runway = rect.height - (joinsNext ? overlapHeight : sceneHeight);
+        const progress = runway > 1 ? clamp((bar - rect.top - lag) / runway) : 0;
+        const incoming = (rect.top - bar + lag) / sceneHeight;
+        const outgoing = (bar + sceneHeight - rect.bottom - lag) / sceneHeight;
+        const arrival = motion.matches && !joinsPrevious ? ease(.04, .9, incoming) : 0;
+        const departure = motion.matches && !joinsNext ? ease(.05, .95, outgoing) : 0;
+        const handoff = clamp(Math.max(joinsPrevious ? incoming / handoffLength : 0,
+          joinsNext ? 1 - (rect.bottom - bar + lag) / overlapHeight : 0));
+        const depth = Math.sin(handoff * Math.PI);
+
+        // Pull back between tighter phone crops to keep the focus point in frame.
         const overlap = phone.matches ? .02 : .11;
-        const first = ease(.035, .26, progress) - ease(.39, .52 + overlap, progress);
-        const second = ease(.52 - overlap, .65, progress) - ease(.82, 1, progress);
-        node.style.setProperty("--arrival", arriving.toFixed(4));
-        node.style.setProperty("--departure", leaving.toFixed(4));
+        const first = ease(.025, .28, progress) - ease(.39, .52 + overlap, progress);
+        const second = ease(.52 - overlap, .65, progress) - ease(.81, 1, progress);
+        node.style.setProperty("--arrival", arrival.toFixed(4));
+        node.style.setProperty("--departure", departure.toFixed(4));
+        node.style.setProperty("--depth", depth.toFixed(4));
         node.style.setProperty("--first", first.toFixed(4));
         node.style.setProperty("--second", second.toFixed(4));
-        if (index === current && progress > .09 && progress < .95) step = progress < .52 ? 1 : 2;
+        if (index === current) step = progress <= .09 || progress >= .95 ? 0 : progress < .52 ? 1 : 2;
       }
 
       for (const [i, rect] of pauses.entries()) {
         if (rect.bottom < 0 || rect.top > height) continue;
-        const reveal = motion.matches ? ease(.05, .65, (height - rect.top) / height) : 1;
+        const reveal = motion.matches ? ease(0, .6, (height - rect.top - lag) / height) : 1;
         breaks[i].style.setProperty("--reveal", reveal.toFixed(4));
       }
 
@@ -89,41 +127,88 @@ function useTourProgress() {
         lastStep = step;
         setPosition({ chapter: current, step });
       }
+      if (lag || (jump && motion.matches)) schedule();
     }
 
     function schedule() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
-    // Let larger text and short landscape screens flow normally if a scene can't fit.
+    // Two adjacent screens can share a stage when both fit. The extra sticky
+    // distance is offset by negative margins, keeping every fragment stable.
     function measure() {
       const bar = nav.offsetHeight;
       const available = window.innerHeight - bar;
-      const natural = chapters.map(chapter => chapter.firstElementChild!.clientHeight > available + 1);
-      if (chapters.some((chapter, i) => chapter.hasAttribute("data-natural") !== natural[i])) {
-        // A fragment can land before hydration. Preserve that alignment if a
-        // preceding scene just lost its pinned scroll distance.
-        const target = document.getElementById(window.location.hash.slice(1));
-        const aligned = target && Math.abs(target.getBoundingClientRect().top - bar) < 2;
-        chapters.forEach((chapter, i) => chapter.toggleAttribute("data-natural", natural[i]));
-        if (aligned) target.scrollIntoView({ block: "start", behavior: "instant" });
-      }
+      const natural = scenes.map(scene => scene.clientHeight > available + 1);
+      const target = document.getElementById(window.location.hash.slice(1));
+      const aligned = target && Math.abs(target.getBoundingClientRect().top - bar) < 2;
+      const animated = motion.matches && window.matchMedia("(min-height: 560px)").matches;
+      chapters.forEach((chapter, i) => {
+        chapter.toggleAttribute("data-natural", natural[i]);
+        chapter.toggleAttribute("data-join", animated && !natural[i] && !natural[i + 1]
+          && chapter.nextElementSibling === chapters[i + 1]);
+      });
+      if (aligned) target.scrollIntoView({ block: "start", behavior: "instant" });
+      snap = true;
       schedule();
+    }
+
+    function onJump() {
+      snap = true;
+      schedule();
+    }
+
+    // Fade directly to a selected chapter instead of playing every zoom between
+    // two distant links. Preserve native fragment history and modified clicks.
+    function onLink(event: MouseEvent) {
+      if (!motion.matches || !document.startViewTransition || event.defaultPrevented ||
+          event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || !document.getElementById(link.hash.slice(1))) return;
+      event.preventDefault();
+      const selection = ++latestLink;
+      const transition = document.startViewTransition(() => {
+        if (selection !== latestLink) return;
+        window.location.hash = link.hash;
+        if (frame) cancelAnimationFrame(frame);
+        snap = true;
+        flushSync(() => paint(performance.now()));
+      });
+      // A second click can cancel the first snapshot before it has painted.
+      transition.ready.catch(error => {
+        if (error.name !== "AbortError") throw error;
+      });
+    }
+
+    function onFocus(event: FocusEvent) {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+      const hidden = target.closest<HTMLElement>(".studio-chapter[data-side]");
+      if (hidden) {
+        hidden.scrollIntoView({ block: "start", behavior: "instant" });
+        onJump();
+      }
     }
 
     const observer = new ResizeObserver(measure);
     observer.observe(nav);
-    chapters.forEach(chapter => observer.observe(chapter.firstElementChild!));
+    scenes.forEach(scene => observer.observe(scene));
     measure();
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", schedule, { passive: true });
-    motion.addEventListener("change", schedule);
+    window.addEventListener("hashchange", onJump);
+    root.addEventListener("click", onLink);
+    root.addEventListener("focusin", onFocus);
+    motion.addEventListener("change", measure);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
-      motion.removeEventListener("change", schedule);
+      window.removeEventListener("hashchange", onJump);
+      root.removeEventListener("click", onLink);
+      root.removeEventListener("focusin", onFocus);
+      motion.removeEventListener("change", measure);
     };
   }, []);
 
