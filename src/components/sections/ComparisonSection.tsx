@@ -14,19 +14,19 @@ export function ComparisonSection() {
         <div className="section-intro">
           <p className="kicker">Software comparison</p>
           <h2 id="comparison-title">What does one store get for its monthly fee?</h2>
-          <p>Compare PharmSync Professional with two simulated setups based on published Canadian plans.
+          <p>Compare FUSUY Professional with two simulated setups based on published Canadian plans.
             Figures are monthly software fees in CAD for one location. Hardware and payment processing are separate.</p>
         </div>
         <div className="comparison-grid">
           <article className="comparison-card comparison-own">
-            <header><p>PharmSync Professional</p><h3>Pharmacy inventory &amp; POS</h3>
+            <header><p>FUSUY Professional</p><h3>Pharmacy inventory &amp; POS</h3>
               <div className="comparison-price"><strong>${PROFESSIONAL_MONTHLY_CAD}</strong><span>/ month</span></div></header>
             <dl>
               <div><dt>At checkout</dt><dd>Record a counter sale against the earliest eligible lot for that barcode.</dd></div>
               <div><dt>In the stockroom</dt><dd>Receive lots with separate expiry dates, review supplier orders and prepare shelf labels in a shared queue.</dd></div>
               <div><dt>What the fee covers</dt><dd>Professional includes purchase order management, cost-of-goods reporting and sell-through reports.</dd></div>
             </dl>
-            <SiteLink className="comparison-source" href="/product-tour/">See the PharmSync screens <ArrowRight size={14} /></SiteLink>
+            <SiteLink className="comparison-source" href="/product-tour/">See the FUSUY screens <ArrowRight size={14} /></SiteLink>
           </article>
           <article className="comparison-card">
             <header><p>Simulated setup · Square for Retail Free</p><h3>General retail register</h3>
@@ -51,7 +51,7 @@ export function ComparisonSection() {
           </article>
         </div>
         <div className="comparison-note">
-          <p><strong>Need purchase orders and cost-of-goods reports?</strong> PharmSync Professional includes both for ${PROFESSIONAL_MONTHLY_CAD} per location. Square for Retail Plus includes them for ${squarePlusMonthly}, a monthly difference of ${Math.abs(squarePlusMonthly - PROFESSIONAL_MONTHLY_CAD)} in software fees.</p>
+          <p><strong>Need purchase orders and cost-of-goods reports?</strong> FUSUY Professional includes both for ${PROFESSIONAL_MONTHLY_CAD} per location. Square for Retail Plus includes them for ${squarePlusMonthly}, a monthly difference of ${Math.abs(squarePlusMonthly - PROFESSIONAL_MONTHLY_CAD)} in software fees.</p>
           <small>Prices checked <time dateTime="2026-12-26">December 26, 2026</time>.</small>
         </div>
       </div>

@@ -19,16 +19,16 @@ export function DemandForecastSection() {
           <div className="forecast-intro">
             <p className="kicker">Powered by AI</p>
             <h2 id="forecast-title">How much stock should you order?</h2>
-            <p>PharmSync uses completed transactions to forecast demand on the days your pharmacy is open.
+            <p>FUSUY uses completed transactions to forecast demand on the days your pharmacy is open.
               It accounts for sales corrections and, with enough history, tests which statistical forecast best fits each product’s sales.</p>
-            <p>Expected sales plus a safety buffer set the stock target. PharmSync checks which lots can sell before expiry
+            <p>Expected sales plus a safety buffer set the stock target. FUSUY checks which lots can sell before expiry
               and when confirmed deliveries are due, then recommends how much to order and when.</p>
             <a className="inline-action" href="#forecast-alerts">See forecasting alerts <ArrowDown size={15} /></a>
           </div>
           <figure className="forecast-screen">
             <ScreenshotButton screen="forecast-review" aria-label="Explore the sample order recommendation">
               <Image src={recommendation} sizes="(max-width: 820px) 92vw, 48vw"
-                alt="PharmSync recommends 23 packs of fabric bandages by December 29, with seven on hand and four due." />
+                alt="FUSUY recommends 23 packs of fabric bandages by December 29, with seven on hand and four due." />
             </ScreenshotButton>
             <figcaption>
               <span>Sample order</span>
@@ -40,7 +40,7 @@ export function DemandForecastSection() {
           <header>
             <div>
               <h3 id="forecast-example-title">A 30-day forecast for fabric bandages</h3>
-              <p>In this sample, PharmSync expects about 31 packs to sell and adds three packs of safety stock.</p>
+              <p>In this sample, FUSUY expects about 31 packs to sell and adds three packs of safety stock.</p>
             </div>
             <ScreenshotButton className="inline-action" screen="forecast-review"><Maximize2 size={15} /> See the order recommendation</ScreenshotButton>
           </header>

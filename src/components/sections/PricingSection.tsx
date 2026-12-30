@@ -13,7 +13,7 @@ export function PricingSection() {
     <section className="content-section pricing-section" id="pricing">
       <div className="site-wrap">
         <div className="pricing-heading">
-          <div className="section-intro"><p className="kicker">Pricing</p><h2>Compare PharmSync plans.</h2>
+          <div className="section-intro"><p className="kicker">Pricing</p><h2>Compare FUSUY plans.</h2>
             <p>All prices are in Canadian dollars (CAD). Choose a plan for your catalogue, reporting needs and number of locations.</p>
             <a className="inline-action" href="#software-comparison">Compare with other software <ArrowRight size={15} /></a></div>
           <div className="billing-options" role="group" aria-label="Billing period">

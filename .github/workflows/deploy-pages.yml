@@ -1,4 +1,4 @@
-name: Deploy PharmSync to GitHub Pages
+name: Deploy FUSUY to GitHub Pages
 
 on:
   push:

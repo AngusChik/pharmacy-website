@@ -44,8 +44,7 @@ svg { flex-shrink: 0; }
 
 .masthead { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); }
 .masthead-inner { min-height: calc(var(--masthead-height) - 1px); position: relative; display: flex; align-items: center; gap: clamp(20px, 3.3vw, 50px); }
-.wordmark { color: var(--ink); font-size: 1.55rem; font-weight: 780; letter-spacing: -.07em; line-height: 1.2; }
-.wordmark span { color: var(--accent); }
+.wordmark { color: var(--ink); font-size: 1.55rem; font-weight: 800; letter-spacing: -.043em; line-height: 1.2; }
 .desktop-nav { margin-left: auto; display: flex; gap: clamp(13px, 2vw, 30px); }
 .desktop-nav a { font-size: .9rem; font-weight: 570; padding-block: 10px; }
 .desktop-nav a:hover, .footer-grid nav a:hover, .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -241,7 +240,6 @@ summary::-webkit-details-marker { display: none; }
 .site-footer { background: #101d35; color: #f1f4fc; }
 .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; padding-block: 40px; }
 .footer-grid .wordmark { color: #fff; }
-.footer-grid .wordmark span { color: #aabaff; }
 .footer-grid p { max-width: 30ch; margin-top: 10px; color: #becbe0; }
 .footer-grid h3 { font-size: .95rem; margin-bottom: 9px; }
 .footer-grid nav a { display: block; width: fit-content; padding-block: 3px; color: #d1daed; font-size: .86rem; }

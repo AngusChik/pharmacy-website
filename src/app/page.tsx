@@ -12,10 +12,12 @@ import { BuyerGuideSection } from "@/components/sections/BuyerGuideSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { ScreenshotViewer } from "@/components/ui/ScreenshotViewer";
 import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
   return (
     <ScreenshotViewer>
+      <Navbar />
       <main id="main">
         <HeroSection />
         <FeatureGrid />

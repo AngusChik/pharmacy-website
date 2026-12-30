@@ -63,10 +63,10 @@ export const PRICING_TIERS: PricingTier[] = [
 ];
 
 export const FAQS: FAQ[] = [
-  { question: "What does PharmSync manage?", answer: "PharmSync covers front-store inventory and point of sale. Staff can receive stock by lot, record sales, track expiry dates, prepare reorders, print labels and review reports." },
+  { question: "What does FUSUY manage?", answer: "FUSUY covers front-store inventory and point of sale. Staff can receive stock by lot, record sales, track expiry dates, prepare reorders, print labels and review reports." },
   { question: "Can one barcode have more than one expiry date?", answer: "Yes. Deliveries can have separate lots under the same product. Each lot carries its own quantity and expiry, and checkout draws from the earliest eligible stock." },
-  { question: "Who decides how much to reorder?", answer: "PharmSync suggests a quantity using forecast demand, a safety buffer, usable stock and incoming deliveries. The buyer reviews the figures and can adjust the quantity before sending a supplier order." },
-  { question: "How does the forecast handle a slow seller or a stockout?", answer: "PharmSync can use a model for occasional sales and take recorded unfilled requests into account when that setting is enabled. When the sales history is thin, the buyer gets a review date and a prompt to check demand." },
+  { question: "Who decides how much to reorder?", answer: "FUSUY suggests a quantity using forecast demand, a safety buffer, usable stock and incoming deliveries. The buyer reviews the figures and can adjust the quantity before sending a supplier order." },
+  { question: "How does the forecast handle a slow seller or a stockout?", answer: "FUSUY can use a model for occasional sales and take recorded unfilled requests into account when that setting is enabled. When the sales history is thin, the buyer gets a review date and a prompt to check demand." },
   { question: "Can our team work from phones and other counters?", answer: "The main pharmacy computer hosts the workspace. Other workstations connect across the shop network. Staff can use Connect Phone to join from a phone on the pharmacy Wi-Fi." },
   { question: "Can we follow up on expired stock and corrections?", answer: "Staff can collect and review expiring lots, record removals and generate business loss reports. Transaction details keep the recorded sale, and authorized staff can preview corrections before submitting them." },
   { question: "What should we bring to a software evaluation?", answer: "Choose a typical delivery, one product with two expiry dates and a report you review regularly. Walk through receiving, stock lookup and reporting with the people who do those jobs." },

@@ -54,7 +54,7 @@ export const productScreens = [
     heading: "Decide what to replenish before placing the order.",
     chapterTitle: "Build the next order.",
     tourSummary: "Check forecast demand against usable stock and incoming deliveries. Adjust quantities before ordering.",
-    detail: "Review suggested quantities alongside current stock. PharmSync forecasts demand from past transactions and accounts for usable lots, supplier timing and confirmed deliveries. Staff can adjust quantities before sending the supplier order.",
+    detail: "Review suggested quantities alongside current stock. FUSUY forecasts demand from past transactions and accounts for usable lots, supplier timing and confirmed deliveries. Staff can adjust quantities before sending the supplier order.",
     inspect: [
       { label: "Purchases and stock", x: 66, y: 65, text: "The vitamin B12 row shows 12 units bought in the last 60 days and two currently in stock." },
       { label: "Check the order", x: 82, y: 40, text: "Hand cream has five units on hand. The buyer has entered a manual order for two more." },

@@ -2,7 +2,8 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowRight, ArrowUp, Maximize2 } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, RotateCcw } from "lucide-react";
+import { NavMenu, TourHome } from "@/components/layout/Navbar";
 import { GuidedChapter } from "@/components/sections/GuidedChapter";
 import { ScreenshotButton } from "@/components/ui/ScreenshotViewer";
 import { SiteLink } from "@/components/ui/SiteLink";
@@ -13,6 +14,18 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value));
 // Scroll distance shared by two consecutive screens, measured in scene heights.
 const handoffLength = .58;
 
+// The two interactive examples are stops within their respective chapters.
+const stops = [
+  { id: "top", label: "Tour start" },
+  ...productScreens.flatMap(screen => {
+    const chapter = { id: "tour-" + screen.id, label: screen.label };
+    if (screen.id === "receiving") return [chapter, { id: "lot-example", label: "Sample sale" }];
+    if (screen.id === "reordering") return [chapter, { id: "order-example", label: "Order example" }];
+    return [chapter];
+  }),
+  { id: "tour-end", label: "End of tour" },
+];
+
 // Smooth the beginning and end of a move without changing the page's scroll speed.
 function ease(from: number, to: number, value: number) {
   const t = clamp((value - from) / (to - from));
@@ -21,12 +34,14 @@ function ease(from: number, to: number, value: number) {
 
 function useTourProgress() {
   const rail = useRef<HTMLElement>(null);
-  const [position, setPosition] = useState({ chapter: -1, step: 0 });
+  const [position, setPosition] = useState({ chapter: 0, step: 0, stop: 1 });
 
   useEffect(() => {
     const nav = rail.current!;
     const root = nav.closest("main")!;
     const opening = root.querySelector<HTMLElement>(".tour-opening")!;
+    const openingScene = opening.querySelector<HTMLElement>(".opening-scene")!;
+    const masthead = root.querySelector<HTMLElement>(".masthead")!;
     const chapters = Array.from(root.querySelectorAll<HTMLElement>(".studio-chapter"));
     const scenes = chapters.map(node => node.querySelector<HTMLElement>(".chapter-scene")!);
     const breaks = Array.from(root.querySelectorAll<HTMLElement>(".tour-break, .tour-ending"));
@@ -36,17 +51,19 @@ function useTourProgress() {
     let frame = 0;
     let lastChapter = -1;
     let lastStep = -1;
+    let lastStop = -1;
     let cameraY = window.scrollY;
     let lastTime = 0;
     let snap = true;
     let latestLink = 0;
+    let activeScene: HTMLElement | undefined;
 
     function paint(time: number) {
       frame = 0;
       const height = window.innerHeight;
       const bar = nav.offsetHeight;
       const intro = opening.getBoundingClientRect();
-      const lead = opening.firstElementChild!.clientHeight;
+      const lead = openingScene.clientHeight;
       const bounds = chapters.map((chapter, i) => ({
         rect: chapter.getBoundingClientRect(),
         sceneHeight: scenes[i].clientHeight,
@@ -71,7 +88,7 @@ function useTourProgress() {
       snap = false;
 
       const travel = intro.height - lead;
-      const unfold = travel > 1 ? ease(0, .94, -(intro.top + lag) / travel) : 0;
+      const unfold = travel > 1 ? ease(0, .94, (masthead.offsetHeight - intro.top - lag) / travel) : 0;
       opening.style.setProperty("--unfold", unfold.toFixed(4));
       opening.toggleAttribute("data-revealed", unfold >= .46);
 
@@ -122,10 +139,22 @@ function useTourProgress() {
 
       const progress = clamp((bar - start) / Math.max(1, end - start - (height - bar)));
       nav.style.setProperty("--read", progress.toFixed(4));
-      if (current !== lastChapter || step !== lastStep) {
+      const readingLine = bar + (height - bar) * .4;
+      const pause = pauses.findIndex(rect => rect.top <= readingLine && rect.bottom > readingLine);
+      // Snapshot only the visible scene. The sticky navigation stays clickable during a fade.
+      const scene = intro.bottom > readingLine ? openingScene : pause >= 0 ? breaks[pause] : scenes[current];
+      if (scene !== activeScene) {
+        activeScene?.removeAttribute("data-current-scene");
+        scene.setAttribute("data-current-scene", "");
+        activeScene = scene;
+      }
+      const id = pause >= 0 ? breaks[pause].id : chapters[current].id;
+      const stop = stops.findIndex(item => item.id === id);
+      if (current !== lastChapter || step !== lastStep || stop !== lastStop) {
         lastChapter = current;
         lastStep = step;
-        setPosition({ chapter: current, step });
+        lastStop = stop;
+        setPosition({ chapter: current, step, stop });
       }
       if (lag || (jump && motion.matches)) schedule();
     }
@@ -164,12 +193,16 @@ function useTourProgress() {
       if (!motion.matches || !document.startViewTransition || event.defaultPrevented ||
           event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!link || !document.getElementById(link.hash.slice(1))) return;
+      if (!link) return;
+      const hash = link.hash;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
       event.preventDefault();
       const selection = ++latestLink;
       const transition = document.startViewTransition(() => {
         if (selection !== latestLink) return;
-        window.location.hash = link.hash;
+        if (window.location.hash === hash) target.scrollIntoView();
+        else window.location.hash = hash;
         if (frame) cancelAnimationFrame(frame);
         snap = true;
         flushSync(() => paint(performance.now()));
@@ -202,6 +235,7 @@ function useTourProgress() {
     motion.addEventListener("change", measure);
     return () => {
       observer.disconnect();
+      activeScene?.removeAttribute("data-current-scene");
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
@@ -235,20 +269,34 @@ function ForecastExample() {
 }
 
 export function TourContents() {
-  const { rail, chapter, step } = useTourProgress();
+  const { rail, chapter, step, stop } = useTourProgress();
+  const previous = stops[stop - 1];
+  const next = stops[stop + 1];
+  const links = productScreens.map((screen, i) => (
+    <a key={screen.id} href={"#tour-" + screen.id} aria-current={i === chapter ? "location" : undefined}>
+      {screen.label}
+    </a>
+  ));
 
   return <>
     <nav className="studio-contents" ref={rail} aria-label="Product tour chapters">
       <div>
-        <a className="tour-home" href="#top" aria-label="Back to the start of the tour">Pharm<span>Sync</span><ArrowUp size={15} /></a>
-        <div className="chapter-links">
-          {productScreens.map((screen, i) => (
-            <a key={screen.id} href={"#tour-" + screen.id} aria-current={i === chapter ? "location" : undefined}>
-              {screen.label}
-            </a>
-          ))}
+        <TourHome />
+        <div className="chapter-links">{links}</div>
+        <NavMenu className="chapter-picker" label={`Choose chapter, ${productScreens[chapter].label}`}
+          summary={<><span>0{chapter + 1}</span>{productScreens[chapter].label}<ChevronDown size={16} /></>}>
+          <a href="#top">Tour start</a>
+          {links}
+        </NavMenu>
+        <div className="tour-controls">
+          <a href={"#" + previous.id} title={"Previous · " + previous.label} aria-label={"Previous, " + previous.label}>
+            <ChevronLeft size={19} />
+          </a>
+          <span className="tour-count" aria-hidden="true">0{chapter + 1} <span>/</span> 0{productScreens.length}</span>
+          {next ? <a href={"#" + next.id} title={"Next · " + next.label} aria-label={"Next, " + next.label}>
+            <ChevronRight size={19} />
+          </a> : <a href="#top" title="Replay tour" aria-label="Replay tour"><RotateCcw size={17} /></a>}
         </div>
-        <span className="tour-count" aria-hidden="true">0{Math.max(0, chapter) + 1} <span>/</span> 0{productScreens.length}</span>
       </div>
     </nav>
     {productScreens.map((screen, i) => <Fragment key={screen.id}>
